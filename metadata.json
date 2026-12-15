@@ -1,0 +1,6 @@
+{
+  "name": "Finess — Personal Fitness & Wellness Dashboard",
+  "description": "A personal fitness tracking dashboard featuring daily calories, heart rate ECG, step progress, sleep cycles, daily targets, running distance, diet plans, and scheduled workouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
