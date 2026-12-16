@@ -319,15 +319,15 @@ export default function App() {
             {/* Right Cluster: Search Pill + Profile Pill + Notification Bell */}
             <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3 shrink-0">
               {/* Desktop Liquid-Glass Search Pill */}
-              <div className="hidden md:flex items-center liquid-glass-header-pill rounded-full h-[46px] w-[220px] lg:w-[268px]">
-                <Search className="w-[16px] h-[16px] text-[#7D7D86] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10 stroke-[1.9]" />
+              <div className="hidden md:flex items-center liquid-glass-specular-search rounded-full h-[46px] w-[220px] lg:w-[268px]">
+                <Search className="w-[16px] h-[16px] text-[#8E8E98] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10 stroke-[1.9]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search"
                   aria-label="Search workouts, metrics, or diet plans"
-                  className="w-full h-full pl-11 pr-9 rounded-full text-[13.5px] bg-transparent text-[#F2F2F5] placeholder:text-[#787882] focus:outline-none"
+                  className="relative z-10 w-full h-full pl-11 pr-9 rounded-full text-[13.5px] bg-transparent text-[#F5F5F7] placeholder:text-[#84848E] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -544,8 +544,8 @@ export default function App() {
           {/* Mobile Expandable Liquid-Glass Search Bar */}
           {showMobileSearch && (
             <div className="md:hidden px-4 pb-3 pt-0.5">
-              <div className="liquid-glass-header-pill rounded-full w-full h-[42px] flex items-center">
-                <Search className="w-4 h-4 text-[#7D7D86] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
+              <div className="liquid-glass-specular-search rounded-full w-full h-[42px] flex items-center">
+                <Search className="w-4 h-4 text-[#8E8E98] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
                 <input
                   type="text"
                   autoFocus
@@ -553,7 +553,7 @@ export default function App() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search"
                   aria-label="Search workouts, metrics, or diet plans"
-                  className="w-full h-full pl-11 pr-9 rounded-full text-[13.5px] bg-transparent text-white placeholder:text-[#787882] focus:outline-none"
+                  className="relative z-10 w-full h-full pl-11 pr-9 rounded-full text-[13.5px] bg-transparent text-white placeholder:text-[#84848E] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -576,6 +576,20 @@ export default function App() {
             <AmplitudeOverview />
           ) : activeNav === 'nutrition' ? (
             <RevenueOverview />
+          ) : activeNav === 'analytics' ? (
+            <SecondaryViews
+              tab="analytics"
+              profile={profile}
+              dietPlans={dietPlans}
+              activeDayId={activeDayId}
+              scheduled={scheduled}
+              onSelectDay={setActiveDayId}
+              onToggleMeal={handleToggleMeal}
+              onToggleWorkoutComplete={handleToggleWorkoutComplete}
+              onOpenScheduleModal={() => setOpenModal('schedule')}
+              onOpenBodyModal={() => setOpenModal('body')}
+              onResetAll={handleResetAll}
+            />
           ) : (
             <div className="flex flex-col xl:flex-row items-start gap-4">
               {/* Primary Left-Center Content Column */}
@@ -660,6 +674,14 @@ export default function App() {
                     onOpenScheduleModal={() => setOpenModal('schedule')}
                     onOpenBodyModal={() => setOpenModal('body')}
                     onResetAll={handleResetAll}
+                    onBackToAccount={() => {
+                      setActiveNav('settings');
+                      showToast({
+                        title: 'Returned to My Account',
+                        description: 'Viewing your profile and security settings.',
+                        variant: 'success',
+                      });
+                    }}
                   />
                 )}
               </div>
@@ -676,6 +698,8 @@ export default function App() {
                   onToggleWorkoutComplete={handleToggleWorkoutComplete}
                   onDeleteWorkout={handleDeleteWorkout}
                   searchQuery={searchQuery}
+                  hideCalendar={activeNav === 'schedule'}
+                  hideScheduled={activeNav === 'schedule'}
                 />
               </div>
             </div>

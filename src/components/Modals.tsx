@@ -17,25 +17,27 @@ interface ModalShellProps {
 
 const ModalShell: React.FC<ModalShellProps> = ({ title, onClose, children }) => (
   <div
-    className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
     onClick={onClose}
   >
     <div
-      className="liquid-glass w-full max-w-md rounded-[22px] p-5 bg-white/70 dark:!bg-[#141418]/45 backdrop-blur-md shadow-2xl"
+      className="liquid-glass-modal w-full max-w-md rounded-[24px] p-5"
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-[16px] font-semibold text-neutral-900 dark:text-white">{title}</h3>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close modal"
-          className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
+      <div className="relative z-10">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-[16.5px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="liquid-glass-circle-btn w-8 h-8 rounded-full flex items-center justify-center text-white/75 hover:text-white cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+        {children}
       </div>
-      {children}
     </div>
   </div>
 );
@@ -369,8 +371,8 @@ export const ScheduleModal: React.FC<{
   return (
     <ModalShell title="Scheduled Workouts" onClose={onClose}>
       <div className="space-y-4">
-        <form onSubmit={handleAdd} className="space-y-2.5 p-3 rounded-2xl bg-neutral-100 dark:bg-[#222222]">
-          <p className="text-[12px] font-semibold text-neutral-800 dark:text-white">
+        <form onSubmit={handleAdd} className="liquid-glass-modal-section space-y-2.5 p-3.5 rounded-[18px]">
+          <p className="relative z-10 text-[12px] font-semibold tracking-[0.01em] text-white/95">
             Schedule New Session
           </p>
           <input
@@ -378,60 +380,67 @@ export const ScheduleModal: React.FC<{
             placeholder="Workout title (e.g. HIIT Core Blast)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-xl border bg-white dark:bg-[#191919] border-neutral-200 dark:border-white/15 px-3 py-2 text-[13px] text-neutral-900 dark:text-white focus:outline-none focus:border-[#E88B53]"
+            className="liquid-glass-input relative z-10 w-full rounded-[13px] px-3.5 py-2.5 text-[13px] text-white placeholder:text-white/40"
           />
-          <div className="flex gap-2">
+          <div className="relative z-10 flex gap-2">
             <input
               type="text"
               placeholder="Subtitle"
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
-              className="flex-1 rounded-xl border bg-white dark:bg-[#191919] border-neutral-200 dark:border-white/15 px-3 py-2 text-[12.5px] text-neutral-900 dark:text-white focus:outline-none focus:border-[#E88B53]"
+              className="liquid-glass-input flex-1 min-w-0 rounded-[13px] px-3.5 py-2.5 text-[12.5px] text-white placeholder:text-white/40"
             />
             <input
               type="text"
               placeholder="Date range"
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
-              className="w-28 rounded-xl border bg-white dark:bg-[#191919] border-neutral-200 dark:border-white/15 px-3 py-2 text-[12.5px] text-neutral-900 dark:text-white focus:outline-none focus:border-[#E88B53]"
+              className="liquid-glass-input w-28 shrink-0 rounded-[13px] px-3 py-2.5 text-[12.5px] text-white placeholder:text-white/40 tabular-nums"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-2 rounded-xl bg-[#E88B53] hover:bg-[#f0965e] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+            className="liquid-glass-cta-orange relative z-10 w-full py-2.5 rounded-full text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <Plus className="w-4 h-4" /> Add to Schedule
+            <Plus className="w-4 h-4 stroke-[2.4]" /> Add to Schedule
           </button>
         </form>
 
-        <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+        <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
           {scheduled.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-3 p-2.5 rounded-xl border bg-white dark:bg-[#202020] border-neutral-200 dark:border-white/10"
+              className="liquid-glass-modal-row flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[15px]"
             >
-              <div className="min-w-0">
+              <div className="relative z-10 min-w-0">
                 <p
                   className={`text-[13px] font-semibold truncate ${
-                    item.completed ? 'line-through text-neutral-400' : 'text-neutral-900 dark:text-white'
+                    item.completed ? 'line-through text-white/45' : 'text-white'
                   }`}
                 >
                   {item.title}
                 </p>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                <p className="text-[11px] text-white/55 tabular-nums">
                   {item.dateRange} · {item.duration}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onToggleComplete(item.id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer whitespace-nowrap ${
+                className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer whitespace-nowrap transition-all ${
                   item.completed
-                    ? 'bg-[#7CC93E]/20 text-[#7CC93E]'
-                    : 'bg-neutral-100 dark:bg-white/10 text-neutral-700 dark:text-neutral-200'
+                    ? 'liquid-glass-pill-done text-[#8CF4AA] flex items-center gap-1'
+                    : 'liquid-glass-edit-btn text-white/90 hover:text-white'
                 }`}
               >
-                {item.completed ? 'Done' : 'Check in'}
+                {item.completed ? (
+                  <>
+                    <Check className="w-3 h-3 stroke-[2.8]" />
+                    Done
+                  </>
+                ) : (
+                  'Check in'
+                )}
               </button>
             </div>
           ))}

@@ -12,6 +12,8 @@ interface RightPanelProps {
   onToggleWorkoutComplete: (id: string) => void;
   onDeleteWorkout: (id: string) => void;
   searchQuery?: string;
+  hideCalendar?: boolean;
+  hideScheduled?: boolean;
 }
 
 const MONTHS = [
@@ -33,6 +35,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
   onToggleWorkoutComplete,
   onDeleteWorkout,
   searchQuery = '',
+  hideCalendar = false,
+  hideScheduled = false,
 }) => {
   const [monthIndex, setMonthIndex] = useState(1); // December 2026 default
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
@@ -100,7 +104,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
       </button>
 
       {/* 2. CALENDAR CARD (December 2026) */}
-      <div className="liquid-glass rounded-[20px] p-4 bg-white dark:bg-transparent">
+      {!hideCalendar && (
+        <div className="liquid-glass rounded-[20px] p-4 bg-white dark:bg-transparent">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-[15px] font-semibold text-neutral-900 dark:text-white">
             {currentMonth.name}
@@ -217,10 +222,12 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             </button>
           </div>
         )}
-      </div>
+        </div>
+      )}
 
       {/* 3. SCHEDULED WORKOUTS */}
-      <section aria-labelledby="scheduled-heading" className="flex-1 flex flex-col">
+      {!hideScheduled && (
+        <section aria-labelledby="scheduled-heading" className="flex-1 flex flex-col">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2.5">
             <span
@@ -327,6 +334,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
           })}
         </div>
       </section>
+      )}
     </aside>
   );
 };
