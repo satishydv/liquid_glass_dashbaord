@@ -576,9 +576,9 @@ export default function App() {
             <AmplitudeOverview />
           ) : activeNav === 'nutrition' ? (
             <RevenueOverview />
-          ) : activeNav === 'analytics' ? (
+          ) : activeNav === 'analytics' || activeNav === 'schedule' ? (
             <SecondaryViews
-              tab="analytics"
+              tab={activeNav}
               profile={profile}
               dietPlans={dietPlans}
               activeDayId={activeDayId}
@@ -589,6 +589,14 @@ export default function App() {
               onOpenScheduleModal={() => setOpenModal('schedule')}
               onOpenBodyModal={() => setOpenModal('body')}
               onResetAll={handleResetAll}
+              onBackToAccount={() => {
+                setActiveNav('settings');
+                showToast({
+                  title: 'Returned to My Account',
+                  description: 'Viewing your profile and security settings.',
+                  variant: 'success',
+                });
+              }}
             />
           ) : (
             <div className="flex flex-col xl:flex-row items-start gap-4">
@@ -698,8 +706,6 @@ export default function App() {
                   onToggleWorkoutComplete={handleToggleWorkoutComplete}
                   onDeleteWorkout={handleDeleteWorkout}
                   searchQuery={searchQuery}
-                  hideCalendar={activeNav === 'schedule'}
-                  hideScheduled={activeNav === 'schedule'}
                 />
               </div>
             </div>

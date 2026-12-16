@@ -12,6 +12,7 @@ import { ChatActionStack } from './ChatActionStack';
 import { AnalyticsProgressSummary } from './AnalyticsProgressSummary';
 import { BauhausFolderCard } from './BauhausFolderCard';
 import { PasswordChangedCard } from './PasswordChangedCard';
+import { FireStreakCard } from './FireStreakCard';
 
 interface AnalyticsRow {
   day: string;
@@ -314,182 +315,160 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
   if (tab === 'schedule') {
     return (
       <div className="space-y-5">
-        <div className="flex items-center justify-between">
+        {/* Compact Top Bar: Highlights Header + Body Measurements + Violet Split Button */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="w-[2.5px] h-6 rounded-full bg-[#E88B53]" />
             <h2 className="text-[19px] font-semibold text-neutral-900 dark:text-white">
-              Training Schedule &amp; Workshops
+              Highlights &amp; Activity
             </h2>
           </div>
-          <div className="relative">
-            <div className="liquid-glass-violet-split inline-flex items-stretch h-[42px] rounded-[15px] text-white">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowNewMenu(false);
-                  onOpenScheduleModal();
-                }}
-                className="relative z-10 inline-flex items-center gap-2.5 pl-3.5 pr-3.5 hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
-              >
-                <span className="w-[21px] h-[21px] rounded-[7px] bg-[#CEC2FF]/90 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.65)] shrink-0">
-                  <Plus className="w-[14px] h-[14px] text-[#5D22EC] stroke-[2.6]" />
-                </span>
-                <span className="text-[14.5px] font-medium tracking-[-0.01em] text-white">
-                  New
-                </span>
-              </button>
 
-              <span
-                aria-hidden="true"
-                className="relative z-10 w-[1px] my-1.5 bg-white/22 shrink-0"
-              />
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenBodyModal}
+              title="Click to update body measurements"
+              className="liquid-glass h-[42px] rounded-[15px] px-4 flex items-center gap-3 text-[13px] text-white cursor-pointer hover:brightness-110 transition-all tabular-nums"
+            >
+              <span className="font-semibold">{profile.weightKg}kg</span>
+              <span className="text-white/25" aria-hidden="true">|</span>
+              <span className="font-semibold">{profile.heightCm}cm</span>
+              <span className="text-white/25" aria-hidden="true">|</span>
+              <span className="font-semibold">{profile.ageYrs}yrs</span>
+            </button>
 
-              <button
-                type="button"
-                aria-label="More schedule creation options"
-                aria-expanded={showNewMenu}
-                onClick={() => setShowNewMenu((s) => !s)}
-                className="relative z-10 px-3 flex items-center justify-center hover:bg-white/[0.08] active:scale-[0.96] transition-all cursor-pointer shrink-0"
-              >
-                <ChevronDown
-                  className={`w-4 h-4 text-[#DFD5FF] stroke-[2.2] transition-transform duration-150 ${
-                    showNewMenu ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-            </div>
-
-            {showNewMenu && (
-              <div className="liquid-glass-popover right-0 mt-2 w-48 rounded-2xl py-1.5 text-[12.5px] z-40">
+            <div className="relative">
+              <div className="liquid-glass-violet-split inline-flex items-stretch h-[42px] rounded-[15px] text-white">
                 <button
                   type="button"
                   onClick={() => {
                     setShowNewMenu(false);
                     onOpenScheduleModal();
                   }}
-                  className="w-full px-3.5 py-2 text-left text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-2"
+                  className="relative z-10 inline-flex items-center gap-2.5 pl-3.5 pr-3.5 hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#B89EFF]" />
-                  <span>Add Workout Session</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowNewMenu(false);
-                    const nextPending = scheduled.find((s) => !s.completed);
-                    if (nextPending) {
-                      onToggleWorkoutComplete(nextPending.id);
-                    } else {
-                      onOpenScheduleModal();
-                    }
-                  }}
-                  className="w-full px-3.5 py-2 text-left text-white/85 hover:bg-white/10 cursor-pointer flex items-center gap-2"
-                >
-                  <Check className="w-3.5 h-3.5 text-[#7CC93E]" />
-                  <span>
-                    {scheduled.some((s) => !s.completed)
-                      ? 'Check In Next Session'
-                      : 'Manage Sessions'}
+                  <span className="w-[21px] h-[21px] rounded-[7px] bg-[#CEC2FF]/90 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.65)] shrink-0">
+                    <Plus className="w-[14px] h-[14px] text-[#5D22EC] stroke-[2.6]" />
+                  </span>
+                  <span className="text-[14.5px] font-medium tracking-[-0.01em] text-white">
+                    New
                   </span>
                 </button>
+
+                <span
+                  aria-hidden="true"
+                  className="relative z-10 w-[1px] my-1.5 bg-white/22 shrink-0"
+                />
+
+                <button
+                  type="button"
+                  aria-label="More schedule creation options"
+                  aria-expanded={showNewMenu}
+                  onClick={() => setShowNewMenu((s) => !s)}
+                  className="relative z-10 px-3 flex items-center justify-center hover:bg-white/[0.08] active:scale-[0.96] transition-all cursor-pointer shrink-0"
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#DFD5FF] stroke-[2.2] transition-transform duration-150 ${
+                      showNewMenu ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
               </div>
-            )}
+
+              {showNewMenu && (
+                <div className="liquid-glass-popover right-0 mt-2 w-48 rounded-2xl py-1.5 text-[12.5px] z-40">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowNewMenu(false);
+                      onOpenScheduleModal();
+                    }}
+                    className="w-full px-3.5 py-2 text-left text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-2"
+                  >
+                    <Plus className="w-3.5 h-3.5 text-[#B89EFF]" />
+                    <span>Add Workout Session</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowNewMenu(false);
+                      const nextPending = scheduled.find((s) => !s.completed);
+                      if (nextPending) {
+                        onToggleWorkoutComplete(nextPending.id);
+                      } else {
+                        onOpenScheduleModal();
+                      }
+                    }}
+                    className="w-full px-3.5 py-2 text-left text-white/85 hover:bg-white/10 cursor-pointer flex items-center gap-2"
+                  >
+                    <Check className="w-3.5 h-3.5 text-[#7CC93E]" />
+                    <span>
+                      {scheduled.some((s) => !s.completed)
+                        ? 'Check In Next Session'
+                        : 'Manage Sessions'}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {scheduled.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-[20px] p-4 border bg-white dark:bg-[#171717] border-neutral-200 dark:border-white/[0.14] flex items-center justify-between gap-4"
-            >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden shrink-0">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover ${item.imageClass ?? ''}`}
-                  />
-                </div>
-                <div className="min-w-0">
-                  <span className="text-[11px] text-neutral-500 dark:text-[#A3A3A3]">
-                    {item.category} · {item.dateRange} · {item.duration}
-                  </span>
-                  <h3 className="text-[15px] font-semibold text-neutral-900 dark:text-white truncate mt-0.5">
-                    {item.title}
-                  </h3>
-                  <p className="text-[12px] text-neutral-500 dark:text-[#A3A3A3] truncate">
-                    {item.subtitle} — {item.instructor}
-                  </p>
-                </div>
-              </div>
+        {/* Row 1: Fire Streak Hero Banner (8 cols) + Password Changed Card (4 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-8">
+            <FireStreakCard />
+          </div>
+          <div className="lg:col-span-4">
+            <PasswordChangedCard
+              onBackToAccount={() => {
+                if (onBackToAccount) {
+                  onBackToAccount();
+                } else {
+                  showToast({
+                    title: 'Returned to My Account',
+                    description: 'Your account security settings are up to date.',
+                    variant: 'success',
+                  });
+                }
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Row 2: Payment Pixel Card (4 cols) + Message Bubble, Bauhaus Folder & Action Tiles (8 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-4">
+            <PaymentPixelCard />
+          </div>
+
+          <div className="lg:col-span-8 flex flex-col justify-between gap-5">
+            <div className="flex flex-col sm:flex-row items-stretch gap-5 flex-1">
               <button
                 type="button"
-                onClick={() => onToggleWorkoutComplete(item.id)}
-                className={`px-3.5 py-2 rounded-xl text-[12px] font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
-                  item.completed
-                    ? 'bg-[#7CC93E]/20 text-[#7CC93E]'
-                    : 'bg-neutral-100 dark:bg-[#262626] text-neutral-800 dark:text-white hover:bg-[#E88B53] hover:text-white transition-colors'
-                }`}
+                onClick={() =>
+                  showToast({
+                    title: 'Message copied',
+                    description: 'Did you get the tickets for tonight?',
+                    variant: 'info',
+                  })
+                }
+                className="liquid-glass-purple-bubble flex-1 min-w-0 min-h-[184px] rounded-[34px] px-7 py-6 text-left cursor-pointer flex items-center"
               >
-                {item.completed ? 'Completed' : 'Check In'}
+                <p className="relative z-10 text-[22px] font-normal leading-[1.36] tracking-[-0.015em] text-white/95">
+                  Did you get the tickets
+                  <br />
+                  for tonight?
+                </p>
               </button>
-            </div>
-          ))}
-        </div>
 
-        {/* Session Payment & Message Bubble Showcase */}
-        <div className="pt-2 space-y-4">
-          <div className="flex items-center gap-2.5">
-            <span className="w-[2.5px] h-6 rounded-full bg-[#E88B53]" />
-            <h2 className="text-[19px] font-semibold text-neutral-900 dark:text-white">
-              Session Payment
-            </h2>
-          </div>
-          <div className="flex flex-col lg:flex-row items-start gap-6">
-            <PaymentPixelCard />
-
-            <div className="flex-1 min-w-0 w-full space-y-5">
-              <div className="flex flex-wrap items-start gap-5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    showToast({
-                      title: 'Message copied',
-                      description: 'Did you get the tickets for tonight?',
-                      variant: 'info',
-                    })
-                  }
-                  className="liquid-glass-purple-bubble w-full max-w-[318px] rounded-[34px] px-7 pt-5 pb-10 text-left cursor-pointer"
-                >
-                  <p className="relative z-10 text-[20px] font-normal leading-[1.36] tracking-[-0.015em] text-white/95">
-                    Did you get the tickets
-                    <br />
-                    for tonight?
-                  </p>
-                </button>
-
+              <div className="shrink-0 self-center sm:self-center">
                 <BauhausFolderCard />
               </div>
-
-              <div className="flex flex-wrap items-start gap-5">
-                <ChatActionStack />
-                <PasswordChangedCard
-                  onBackToAccount={() => {
-                    if (onBackToAccount) {
-                      onBackToAccount();
-                    } else {
-                      showToast({
-                        title: 'Returned to My Account',
-                        description: 'Your account security settings are up to date.',
-                        variant: 'success',
-                      });
-                    }
-                  }}
-                />
-              </div>
             </div>
+
+            <ChatActionStack layout="horizontal" />
           </div>
         </div>
       </div>

@@ -112,11 +112,24 @@ const CHAT_ACTIONS: ActionItem[] = [
   },
 ];
 
-export const ChatActionStack: React.FC = () => {
+interface ChatActionStackProps {
+  layout?: 'vertical' | 'horizontal';
+}
+
+export const ChatActionStack: React.FC<ChatActionStackProps> = ({
+  layout = 'vertical',
+}) => {
   const { showToast } = useToast();
+  const isHorizontal = layout === 'horizontal';
 
   return (
-    <div className="w-full max-w-[436px] space-y-3.5">
+    <div
+      className={
+        isHorizontal
+          ? 'w-full grid grid-cols-1 md:grid-cols-3 gap-3.5'
+          : 'w-full max-w-[436px] space-y-3.5'
+      }
+    >
       {CHAT_ACTIONS.map((item) => (
         <button
           key={item.id}
@@ -128,18 +141,30 @@ export const ChatActionStack: React.FC = () => {
               variant: item.variant,
             })
           }
-          className="liquid-glass-action-tile w-full rounded-[26px] px-4 py-3.5 flex items-center gap-4 text-left cursor-pointer"
+          className={`liquid-glass-action-tile w-full rounded-[24px] flex items-center text-left cursor-pointer ${
+            isHorizontal ? 'px-3.5 py-3 gap-3' : 'px-4 py-3.5 gap-4'
+          }`}
         >
           <span
-            className={`${item.orbClass} relative z-10 w-[54px] h-[54px] rounded-full flex items-center justify-center shrink-0`}
+            className={`${item.orbClass} relative z-10 rounded-full flex items-center justify-center shrink-0 ${
+              isHorizontal ? 'w-[46px] h-[46px]' : 'w-[54px] h-[54px]'
+            }`}
           >
             {item.icon}
           </span>
           <span className="relative z-10 min-w-0 flex-1">
-            <span className="block text-[17.5px] font-medium tracking-[-0.015em] text-[#F5F5F7] leading-snug">
+            <span
+              className={`block font-medium tracking-[-0.015em] text-[#F5F5F7] leading-snug ${
+                isHorizontal ? 'text-[15.5px]' : 'text-[17.5px]'
+              }`}
+            >
               {item.title}
             </span>
-            <span className="block text-[14.5px] font-normal text-[#B6B6C0] leading-snug mt-0.5 truncate">
+            <span
+              className={`block font-normal text-[#B6B6C0] leading-snug mt-0.5 ${
+                isHorizontal ? 'text-[12px]' : 'text-[14.5px] truncate'
+              }`}
+            >
               {item.subtitle}
             </span>
           </span>

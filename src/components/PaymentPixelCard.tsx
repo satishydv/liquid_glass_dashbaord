@@ -352,7 +352,7 @@ export const PaymentPixelCard: React.FC = () => {
   return (
     <div
       ref={cardRef}
-      className="liquid-glass relative w-full max-w-[368px] rounded-[30px] p-6 pt-8 overflow-hidden select-none"
+      className="liquid-glass relative w-full h-full rounded-[30px] p-6 pt-8 overflow-hidden select-none flex flex-col justify-between"
     >
       {/* Top Content & Receipt Details (behind pixel wave so wave pixelates them cleanly) */}
       <div className="relative z-10 flex flex-col items-center">

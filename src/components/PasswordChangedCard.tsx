@@ -12,7 +12,7 @@ export const PasswordChangedCard: React.FC<PasswordChangedCardProps> = ({
   const beamGradId = `ray-beam-${uid}`;
 
   return (
-    <div className="liquid-glass-password-card w-full max-w-[356px] overflow-hidden rounded-[26px] p-6 text-left select-none">
+    <div className="liquid-glass-password-card w-full h-full overflow-hidden rounded-[26px] p-6 text-left select-none flex flex-col justify-between">
       {/* Diagonal Specular Light Rays from Top-Right */}
       <svg
         aria-hidden="true"
